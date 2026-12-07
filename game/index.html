@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Mothlight Post — a point-and-click harbour tale</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <header id="topbar">
+    <div id="brand">
+      <span id="brand-mark" aria-hidden="true"></span>
+      <div>
+        <h1>The Mothlight Post</h1>
+        <p>a point-and-click harbour tale</p>
+      </div>
+    </div>
+    <div id="objective" role="status">
+      <span id="objective-label">Tonight</span>
+      <span id="objective-text">Find out why the harbour light is dark.</span>
+    </div>
+    <nav id="top-actions" aria-label="Game actions">
+      <button id="help-button" type="button" title="How to play (H)">?</button>
+      <button id="sound-button" type="button" title="Sound on or off (M)">♪</button>
+      <button id="restart-button" type="button" title="Start again (R)">↺</button>
+    </nav>
+  </header>
+
+  <section id="scene-wrap">
+    <canvas id="scene" width="1280" height="540" aria-label="Painted harbour scene. Click a labelled hotspot to walk there and use it."></canvas>
+    <div id="verb-label" hidden></div>
+    <div id="title-card">
+      <p class="title-kicker">Saltwick Harbour · 11:47 pm</p>
+      <h2>The mail boat comes<br>at midnight.</h2>
+      <p class="title-copy">The light is out, the keeper is locked out of his own
+      boathouse, and Wren has thirteen minutes of story to fix it in.</p>
+      <button id="start-button" type="button">Step onto the dock</button>
+      <p class="title-hint">Mouse or keyboard · Tab finds hotspots · Enter uses one</p>
+    </div>
+    <div id="help-card" hidden>
+      <h2>How to play</h2>
+      <ul>
+        <li><strong>Click a brass nameplate</strong> — Wren walks over and uses it.</li>
+        <li><strong>Click an object</strong> in the satchel, then click where it belongs.</li>
+        <li><strong>Click two objects</strong> together to combine them.</li>
+        <li><strong>Talk</strong> to Bram and Miso. They remember what you have done.</li>
+        <li>Keys: <kbd>Tab</kbd> cycle hotspots · <kbd>Enter</kbd> use · <kbd>←</kbd><kbd>→</kbd> walk ·
+            <kbd>1</kbd>–<kbd>6</kbd> pick an object · <kbd>Esc</kbd> put it back</li>
+      </ul>
+      <button id="help-close" type="button">Back to the dock</button>
+    </div>
+    <div id="ending-card" hidden>
+      <p class="title-kicker">12:00 am · Saltwick Harbour</p>
+      <h2>The Mothlight is lit.</h2>
+      <p id="ending-copy">The mail boat answers with two low notes, and somewhere
+      above the lamp room a hundred moths turn for home.</p>
+      <p id="ending-stats"></p>
+      <button id="again-button" type="button">Play it again</button>
+    </div>
+  </section>
+
+  <section id="dialogue" aria-live="polite">
+    <div id="speaker">Wren</div>
+    <p id="dialogue-text">Thirteen minutes to midnight, and the harbour light is dark.</p>
+    <div id="choices" hidden></div>
+  </section>
+
+  <footer id="satchel-bar">
+    <div id="satchel-label">
+      <span>Satchel</span>
+      <small id="satchel-hint">click an object, then click where it belongs</small>
+    </div>
+    <div id="inventory" role="listbox" aria-label="Inventory"></div>
+    <div id="clock" aria-label="Story clock">
+      <span id="clock-time">11:47</span>
+      <small>mail boat at 12:00</small>
+    </div>
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
